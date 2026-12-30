@@ -133,6 +133,26 @@ html { scroll-behavior: smooth; }
 /* Footer */
 .footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 24px; max-width: 1180px; margin-inline: auto; padding: 0 var(--gap) 24px; font-size: 15px; }
 
+/* Advanced poses: handstand beside the list, two wide photos below */
+.impact-lead { margin-top: 0; }
+.advanced { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.advanced-tall { width: 100%; min-height: 100%; aspect-ratio: 4 / 5; }
+.advanced-tall .pose-image { position: absolute; inset: 0; }
+.advanced-wide { aspect-ratio: 2 / 1; }
+.advanced-list { display: flex; flex-direction: column; justify-content: center; gap: 24px; order: 1; margin: 0; padding: clamp(24px, 4vw, 52px); border-radius: 12px; background: var(--ink); color: var(--white); list-style: none; }
+.advanced-wide { order: 2; }
+.advanced-item { padding-left: 22px; border-left: 5px solid var(--yellow); color: #d3d5d6; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.45; }
+.advanced-name { display: block; margin-bottom: 4px; color: var(--white); font-size: clamp(23px, 2.4vw, 32px); font-weight: 700; line-height: 1.2; }
+
+/* Photo grid under the story */
+.gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(150px, 20vw, 250px); grid-auto-flow: dense; gap: 14px; margin: clamp(28px, 4vw, 48px) 0 0; padding: 0; list-style: none; }
+.pose { position: relative; overflow: hidden; margin: 0; padding: 16px; border-radius: 12px; background: #eeeaee; }
+.pose-wide { grid-column: span 2; }
+.pose-tall { grid-row: span 2; }
+.pose-photo { padding: 0; }
+.pose-image { display: block; width: 100%; height: 100%; object-fit: contain; }
+.pose-photo .pose-image { object-fit: cover; }
+
 /* Chinese page: Anton has no Chinese characters, so titles use the heaviest Noto Sans TC */
 :lang(zh-Hant-TW) .card-title, :lang(zh-Hant-TW) .impact { font-family: "Noto Sans TC", "PingFang TC", sans-serif; font-weight: 900; line-height: 1.2; }
 :lang(zh-Hant-TW) .card-title { font-size: clamp(46px, 6vw, 84px); }
@@ -151,6 +171,11 @@ html { scroll-behavior: smooth; }
   .layout { padding: 0 12px 12px; gap: 12px; }
   .columns, .focus-grid, .audience { grid-template-columns: 1fr; }
   .logo-image { width: 118px; }
+  .advanced { grid-template-columns: 1fr; gap: 10px; }
+  .advanced-list { order: 0; gap: 18px; }
+  .gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 42vw; gap: 10px; }
+  .pose { padding: 12px; }
+  .pose-photo { padding: 0; }
   .impact { font-size: clamp(26px, 9.2vw, 40px); }
   .impact-small { font-size: clamp(23px, 7.4vw, 30px); }
   .moves { grid-template: auto / 1fr 1fr; gap: 10px; }
