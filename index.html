@@ -4,168 +4,206 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Movelab Taipei</title>
-  <meta name="description" content="A 75-minute outdoor calisthenics and myofascial release class at Chiang Kai-shek Memorial Hall, Taipei. Wednesday 6 January 2027, 7:30 pm. NT$300.">
+  <meta name="description" content="Strong &amp; Mobile: a 75-minute outdoor workout combining calisthenics and fascia release in Taipei. Jan 6, 2027 at 7:30pm. NT$300.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Red+Hat+Display:wght@400..700&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="page">
+<body class="page" id="top">
 
   <header class="header">
-    <a class="logo" href="#top">Movelab</a>
+    <a class="logo" href="#top"><img class="logo-image" src="images/logo.png" width="640" height="155" alt="MoveLAB"></a>
 
-    <!-- When the Chinese page is ready, replace the "lang-option-soon" span with:
-         <a class="lang-option" href="zh.html" lang="zh-Hant" hreflang="zh-Hant"> ... </a> -->
-    <nav class="lang" aria-label="Language">
-      <a class="lang-option lang-option-active" href="index.html" aria-current="page">
-        <svg class="flag" viewBox="0 0 60 40" aria-hidden="true">
-          <path fill="#012169" d="M0 0h60v40H0z"/>
-          <path stroke="#fff" stroke-width="8" d="m0 0 60 40M60 0 0 40"/>
-          <path stroke="#c8102e" stroke-width="3" d="m0 0 60 40M60 0 0 40"/>
-          <path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/>
-          <path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/>
-        </svg>
-        English
-      </a>
-      <span class="lang-option lang-option-soon">
-        <svg class="flag" viewBox="0 0 60 40" aria-hidden="true">
-          <path fill="#fe0000" d="M0 0h60v40H0z"/>
-          <path fill="#000095" d="M0 0h30v20H0z"/>
-          <!-- 12-ray sun -->
-          <polygon fill="#fff" points="15.00,2.20 16.14,5.75 18.90,3.25 18.11,6.89 21.75,6.10 19.25,8.86 22.80,10.00 19.25,11.14 21.75,13.90 18.11,13.11 18.90,16.75 16.14,14.25 15.00,17.80 13.86,14.25 11.10,16.75 11.89,13.11 8.25,13.90 10.75,11.14 7.20,10.00 10.75,8.86 8.25,6.10 11.89,6.89 11.10,3.25 13.86,5.75"/>
-          <circle cx="15" cy="10" r="4.1" fill="#fff" stroke="#000095" stroke-width=".8"/>
-        </svg>
-        <span lang="zh-Hant">中文</span>
-        <span class="lang-note">soon</span>
-      </span>
-    </nav>
+<!-- When the Chinese page is ready, replace the "lang-option-soon" span with:
+     <a class="lang-option" href="zh.html" lang="zh-Hant" hreflang="zh-Hant"> ... </a> -->
+<nav class="lang" aria-label="Language">
+  <a class="lang-option lang-option-active" href="index.html" aria-current="page">
+    <svg class="flag" viewBox="0 0 60 40" aria-hidden="true">
+      <path fill="#012169" d="M0 0h60v40H0z"/>
+      <path stroke="#fff" stroke-width="8" d="m0 0 60 40M60 0 0 40"/>
+      <path stroke="#c8102e" stroke-width="3" d="m0 0 60 40M60 0 0 40"/>
+      <path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60"/>
+      <path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60"/>
+    </svg>
+    English
+  </a>
+  <span class="lang-option lang-option-soon">
+    <svg class="flag" viewBox="0 0 60 40" aria-hidden="true">
+      <path fill="#fe0000" d="M0 0h60v40H0z"/>
+      <path fill="#000095" d="M0 0h30v20H0z"/>
+      <!-- 12-ray sun -->
+      <polygon fill="#fff" points="15.00,2.20 16.14,5.75 18.90,3.25 18.11,6.89 21.75,6.10 19.25,8.86 22.80,10.00 19.25,11.14 21.75,13.90 18.11,13.11 18.90,16.75 16.14,14.25 15.00,17.80 13.86,14.25 11.10,16.75 11.89,13.11 8.25,13.90 10.75,11.14 7.20,10.00 10.75,8.86 8.25,6.10 11.89,6.89 11.10,3.25 13.86,5.75"/>
+      <circle cx="15" cy="10" r="4.1" fill="#fff" stroke="#000095" stroke-width=".8"/>
+    </svg>
+    <span lang="zh-Hant">中文</span>
+    <span class="lang-note">soon</span>
+  </span>
+</nav>
   </header>
 
-  <main id="top">
+  <main class="layout">
 
-    <section class="hero">
-      <div class="hero-text">
-        <p class="hero-date">Wednesday 6 January 2027, Taipei</p>
-        <h1 class="hero-title">75 minutes of movement in the park</h1>
-        <p class="hero-intro">Join me for bodyweight training and myofascial release at Chiang Kai-shek Memorial Hall. Come and move with the brothers, and let go of the tension your body has been holding.</p>
-        <div class="button-row">
-          <a class="button button-yellow" href="#join">Join the class</a>
-          <a class="button button-outline" href="#place">Find the spot</a>
+    <section class="card">
+      <div class="card-top">
+        <img class="card-photo" src="images/pistol-squat.webp" width="1480" height="1201" alt="Yuan holding a pistol squat: balanced low on one leg, the other leg stretched out in front">
+        <div class="pills">
+          <span class="pill">Beginner / Intermediate</span>
+          <span class="pill">75 min</span>
         </div>
       </div>
-      <img class="hero-photo" src="images/pull-up-bars.webp" width="1400" height="1867" alt="Blue and yellow pull-up bars on a rubber mat, surrounded by trees at dusk">
-    </section>
-
-    <!-- The facts hang between posts, like the pull-up bars at the venue -->
-    <section class="facts" aria-label="Class details">
-      <div class="rig">
-        <div class="bay">
-          <h2 class="bay-label">When</h2>
-          <p class="bay-value">7:30 to 8:45 pm</p>
-          <p class="bay-note">Wednesday 6 January 2027</p>
+      <div class="card-body">
+        <h1 class="card-title">Strong &amp; Mobile</h1>
+        <p class="text card-intro">A 75-minute outdoor workout of calisthenics and fascia release to build strength, release tension, and move freely.</p>
+        <div class="host">
+          <span class="avatar" aria-hidden="true"></span>
+          <p class="host-name">Yuan Chiang</p>
         </div>
-        <div class="bay bay-high">
-          <h2 class="bay-label">Where</h2>
-          <p class="bay-value">CKS Memorial Hall</p>
-          <p class="bay-note">The pull-up bar area, a 2-minute walk from Daxiao Gate (<span class="nowrap" lang="zh-Hant">大孝門</span>)</p>
-        </div>
-        <div class="bay">
-          <h2 class="bay-label">Cost</h2>
-          <p class="bay-value">NT$300</p>
-          <p class="bay-note">We go ahead rain or shine</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-mat">
-      <div class="wrap">
-        <h2 class="section-title">What we’ll do</h2>
-        <div class="columns">
-          <div class="practice">
-            <h3 class="practice-title">Calisthenics</h3>
-            <p class="text">Strength training with your own bodyweight, outdoors at the bars.</p>
-          </div>
-          <div class="practice">
-            <h3 class="practice-title">Myofascial release</h3>
-            <p class="text">Work on the tight spots, to help your body let go of built-up tension.</p>
-          </div>
-        </div>
+        <ul class="facts">
+          <li class="fact">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.500h16M8 3v5M16 3v5"/></svg>
+            <span>Jan 6, 2027 at 7:30pm</span>
+          </li>
+          <li class="fact">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.5 7-11.500a7 7 0 0 0-14 0C5 14.5 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            <span>Chang Kai Shek <a class="fact-link" href="https://maps.app.goo.gl/CuW4Fgx9LywLA1Up9" target="_blank" rel="noopener">(Google Maps)</a></span>
+          </li>
+          <!-- Update this by hand as people join, here and in the "To sign up" section -->
+          <li class="fact">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 2.5-6 6.5-6s6.5 2 6.5 6zM15.5 4.800a3.5 3.5 0 0 1 0 6.400M18 14.500c2.3.8 3.5 2.6 3.5 5.5"/></svg>
+            <span>9/15 spots left</span>
+          </li>
+          <li class="fact">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><circle cx="12" cy="12" r="2.5"/></svg>
+            <span>NT$300 per person</span>
+          </li>
+        </ul>
+        <a class="button button-dark card-join" href="#join">Join</a>
       </div>
     </section>
 
-    <section class="section">
-      <div class="wrap story">
-        <div class="story-text">
-          <h2 class="section-title">This is how I train, and it changed my life</h2>
-          <p class="text">Calisthenics and myofascial release are the main ways I look after my own body.</p>
-          <p class="text">After joining an in-person event in Taichung, I came home inspired. I wanted to lead a session myself and get the brothers moving together.</p>
-        </div>
-        <div class="story-photos">
-          <figure class="photo-card">
-            <img class="photo" src="images/before.webp" width="1080" height="1150" loading="lazy" alt="Your host before, standing shirtless and facing the camera">
-            <figcaption class="caption">Before</figcaption>
-          </figure>
-          <figure class="photo-card">
-            <img class="photo" src="images/now.webp" width="1080" height="1150" loading="lazy" alt="Your host now, visibly leaner, giving a thumbs up in a mirror">
-            <figcaption class="caption">Now</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="place" id="place">
-      <img class="place-photo" src="images/park-wide.webp" width="2000" height="1500" loading="lazy" alt="The training area: two sets of blue pull-up bars beside a paved square with trees and benches">
-      <div class="wrap place-details">
-        <div class="place-main">
-          <h2 class="section-title">Meet at the pull-up bars</h2>
-          <p class="text">Look for the blue posts with yellow bars. They’re a 2-minute walk from Daxiao Gate (<span class="nowrap" lang="zh-Hant">大孝門</span>) at Chiang Kai-shek Memorial Hall.</p>
-          <!-- Swap this for the exact Google Maps pin -->
-          <a class="button button-yellow" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%AD%E6%AD%A3%E7%B4%80%E5%BF%B5%E5%A0%82%E5%A4%A7%E5%AD%9D%E9%96%80" target="_blank" rel="noopener">Open Daxiao Gate in Google Maps</a>
-        </div>
-        <div class="rain">
-          <img class="rain-photo" src="images/rain-venue.webp" width="1200" height="1311" loading="lazy" alt="A large covered hall with a wide tiled floor">
-          <div class="rain-text">
-            <h3 class="rain-title">If it rains</h3>
-            <p class="text">Meet at Daxiao Gate instead. We’ll cross the road to this big covered space.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="wrap columns">
-        <div>
-          <h2 class="section-title">What to bring</h2>
-          <ul class="list">
-            <li class="list-item"><strong>Water bottle.</strong> There’s a drinking fountain for refills.</li>
-            <li class="list-item"><strong>Towel.</strong></li>
-            <li class="list-item"><strong>Spare top,</strong> if you sweat easily.</li>
+    <section class="panel">
+      <h2 class="impact">Functional strength that builds real fitness</h2>
+      <ul class="moves">
+        <li class="move move-pull">
+          <img class="move-photo" src="images/pull-up.webp" width="1000" height="1500" loading="lazy" alt="Yuan at the top of a pull-up on yellow bars between blue posts">
+          <h3 class="pill move-name">Pull-ups</h3>
+        </li>
+        <li class="move move-push">
+          <img class="move-photo" src="images/push-up.webp" width="1500" height="500" loading="lazy" alt="Yuan at the bottom of a push-up, body in a straight line">
+          <h3 class="pill move-name">Push-ups</h3>
+        </li>
+        <li class="move move-squat">
+          <img class="move-photo" src="images/squat.webp" width="900" height="985" loading="lazy" alt="Yuan in a deep squat with hands clasped in front">
+          <h3 class="pill move-name">Squats</h3>
+        </li>
+        <li class="move move-leg">
+          <img class="move-photo" src="images/one-leg.webp" width="900" height="1086" loading="lazy" alt="Yuan standing on one leg, holding the other leg straight out in front">
+          <h3 class="pill move-name">One-legged squats</h3>
+        </li>
+      </ul>
+      <h3 class="impact impact-small">What we’ll work on</h3>
+      <div class="focus-grid">
+        <div class="focus focus-blue">
+          <h4 class="focus-title">Calisthenics</h4>
+          <p class="text">Use your body to train anywhere.</p>
+          <ul class="points">
+            <li class="point">Start with simple moves and build to stronger ones</li>
+            <li class="point">Push, pull and squat with your own bodyweight</li>
+            <li class="point">No gym or machines, just the bars and the ground</li>
           </ul>
         </div>
-        <div>
-          <h2 class="section-title">Stay for a walk</h2>
-          <p class="text">After class, we can stroll around the memorial hall together and talk. Share whatever has been challenging you lately: money, relationships, health or anything else.</p>
+        <div class="focus focus-yellow">
+          <h4 class="focus-title">Fascia release</h4>
+          <p class="text">Fascia is the connective tissue that wraps your muscles and holds your body together.</p>
+          <ul class="points">
+            <li class="point">Between <strong>15 to 20 kg</strong> in weight</li>
+            <li class="point">It’s incredibly important for a healthy, flexible and strong body</li>
+            <li class="point">We’ll work on the tight spots to release built-up tension</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section class="section section-join" id="join">
-      <div class="wrap join">
-        <div>
-          <h2 class="join-title">Are you in? <span class="nowrap">Leave a +1</span></h2>
-          <!-- Link "the event post" to the real post when you have its address -->
-          <p class="text">Comment +1 on the event post to join, then save the date.</p>
+    <section class="panel">
+      <h2 class="impact">Who is this class for?</h2>
+      <ul class="audience">
+        <li class="person">You’re new to working out and want to get lean and fit</li>
+        <li class="person">You go to the gym but often feel tight</li>
+        <li class="person">You know park workouts and want a challenge</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2 class="impact">Training like this changed my life</h2>
+      <div class="story">
+        <figure class="figure">
+          <img class="photo photo-before" src="images/before.webp" width="1080" height="1350" loading="lazy" alt="Yuan before, standing shirtless and facing the camera">
+          <figcaption class="caption caption-before">Before: 90 kg</figcaption>
+        </figure>
+        <figure class="figure">
+          <img class="photo photo-now" src="images/now.webp" width="1080" height="1350" loading="lazy" alt="Yuan now, visibly leaner, giving a thumbs up in a mirror">
+          <figcaption class="caption caption-now">After: 66 kg</figcaption>
+        </figure>
+        <div class="story-text">
+          <p class="text">Calisthenics and fascia release are the main ways I look after my own body.</p>
+          <p class="text">After joining an in-person event in Taichung, I came home inspired. I wanted to lead a session myself and get the brothers moving together.</p>
         </div>
-        <a class="button button-blue" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Movelab%20Taipei&amp;dates=20270106T193000/20270106T204500&amp;ctz=Asia/Taipei&amp;location=%E4%B8%AD%E6%AD%A3%E7%B4%80%E5%BF%B5%E5%A0%82%E5%A4%A7%E5%AD%9D%E9%96%80&amp;details=Calisthenics%20and%20myofascial%20release.%20NT%24300.%20Bring%20water%2C%20a%20towel%20and%20a%20spare%20top." target="_blank" rel="noopener">Add to Google Calendar</a>
+      </div>
+    </section>
+
+    <section class="panel" id="place">
+      <h2 class="impact">Where we train</h2>
+      <div class="columns">
+        <div>
+          <h3 class="subtitle">Finding us</h3>
+          <p class="text">Look for the blue posts with yellow bars. They’re a 2-minute walk from Daxiao Gate (<span class="nowrap" lang="zh-Hant">大孝門</span>) at Chiang Kai-shek Memorial Hall.</p>
+          <img class="photo photo-place" src="images/pull-up-bars-day.webp" width="1086" height="1448" loading="lazy" alt="Blue posts with yellow pull-up bars on a dark rubber mat, surrounded by trees">
+          <a class="link" href="https://maps.app.goo.gl/CuW4Fgx9LywLA1Up9" target="_blank" rel="noopener">Open in Google Maps</a>
+        </div>
+        <div>
+          <h3 class="subtitle">If it rains</h3>
+          <p class="text">We go ahead rain or shine. Meet at Daxiao Gate instead and we’ll cross the road to this big covered space.</p>
+          <img class="photo photo-rain" src="images/rain-venue-day.webp" width="1102" height="1428" loading="lazy" alt="A large covered hall with a tiled floor, benches and plants. Chinese text on the photo says: on rainy days we move to this venue">
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 class="impact">What to bring</h2>
+      <ul class="checklist">
+        <li class="check"><svg class="icon tick" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Water bottle (can be refilled there)</li>
+        <li class="check"><svg class="icon tick" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Towel</li>
+        <li class="check"><svg class="icon tick" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Extra shirt</li>
+      </ul>
+    </section>
+
+    <section class="panel join" id="join">
+      <div>
+        <h2 class="impact">To sign up</h2>
+        <p class="text join-text">DM me on IG or FB and I’ll save you a spot.</p>
+        <ul class="highlights">
+          <li class="highlight">NT$300 (pay at the spot)</li>
+          <li class="highlight">Spots are limited: <s>15</s> <strong>9 left</strong></li>
+        </ul>
+        <a class="link" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Movelab%20Taipei&amp;dates=20270106T193000/20270106T204500&amp;ctz=Asia/Taipei&amp;location=%E4%B8%AD%E6%AD%A3%E7%B4%80%E5%BF%B5%E5%A0%82%E5%A4%A7%E5%AD%9D%E9%96%80&amp;details=Calisthenics%20and%20fascia%20release.%20NT%24300.%20Bring%20water%2C%20a%20towel%20and%20a%20spare%20top." target="_blank" rel="noopener">Add to Google Calendar</a>
+      </div>
+      <div class="join-buttons">
+        <a class="button button-cta" href="https://www.instagram.com/yuanhaochiang/" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M16.8 7.2h.01"/></svg>
+          Text me on Instagram
+        </a>
+        <a class="button button-cta" href="https://www.facebook.com/yuanhao.chiang" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h3l.5-3.5h-3.5V7.5c0-1.1.5-2 2-2H17V2.5h-2.5c-3 0-4.5 1.9-4.5 4.5v2.5H7V13h3v8z"/></svg>
+          Text me on Facebook
+        </a>
       </div>
     </section>
 
   </main>
 
   <footer class="footer">
-    <p class="footer-text">Movelab, Taipei. Wednesday 6 January 2027, 7:30 pm.</p>
-    <a class="footer-link" href="#top">Back to top</a>
+    <a class="link" href="#top">Back to top</a>
   </footer>
 
 </body>
