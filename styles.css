@@ -44,8 +44,6 @@ html { scroll-behavior: smooth; }
 .lang { display: flex; gap: 4px; }
 .lang-option { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px; color: var(--ink); font-size: 15px; text-decoration: none; white-space: nowrap; }
 .lang-option-active { font-weight: 600; }
-.lang-option-soon { color: var(--soft); cursor: default; }
-.lang-note { font-size: 13px; }
 .flag { flex: none; width: 24px; height: 16px; border-radius: 2px; }
 
 /* Main card: photo beside the details */
@@ -129,6 +127,12 @@ html { scroll-behavior: smooth; }
 /* Footer */
 .footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 24px; max-width: 1180px; margin-inline: auto; padding: 0 var(--gap) 24px; font-size: 15px; }
 
+/* Chinese page: Anton has no Chinese characters, so titles use the heaviest Noto Sans TC */
+:lang(zh-Hant-TW) .card-title, :lang(zh-Hant-TW) .impact { font-family: "Noto Sans TC", "PingFang TC", sans-serif; font-weight: 900; line-height: 1.2; }
+:lang(zh-Hant-TW) .card-title { font-size: clamp(46px, 6vw, 84px); }
+:lang(zh-Hant-TW) .impact { font-size: clamp(32px, 4.4vw, 60px); }
+:lang(zh-Hant-TW) .impact-small { font-size: clamp(26px, 3vw, 40px); }
+
 /* Tablet: photo above the details, so the whole pose stays visible */
 @media (max-width: 1000px) {
   .card { grid-template-columns: 1fr; }
@@ -154,9 +158,6 @@ html { scroll-behavior: smooth; }
   .join-buttons .button { width: 100%; }
   .lang-option { padding: 0 5px; gap: 6px; }
   .footer { padding: 8px 20px 20px; }
-}
-@media (max-width: 380px) {
-  .lang-note { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
