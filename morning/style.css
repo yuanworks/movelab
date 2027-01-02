@@ -1,0 +1,103 @@
+/* Morning class pages only. Colours, cards, titles and buttons come from ../styles.css */
+
+/* Larger text than the main site, so it is easy to read for people 50+ */
+.page { font-size: 21px; line-height: 1.6; }
+.text { color: #3c3f42; }
+.fact { align-items: flex-start; color: #3c3f42; }
+.fact .icon { margin-top: 5px; }
+.card-intro { font-size: 22px; }
+.button { min-height: 64px; padding-block: 10px; font-size: 21px; line-height: 1.3; text-align: center; white-space: normal; }
+.footer { font-size: 19px; }
+
+/* Header */
+.tagline { margin: 0; font-size: 19px; font-weight: 600; }
+
+/* Hero */
+.hero-image { object-position: 50% 100%; }
+.hero-title { font-size: clamp(38px, 4vw, 56px); line-height: 1.08; }
+:lang(zh-Hant-TW) .hero-title { font-size: clamp(34px, 3.2vw, 46px); }
+
+/* First-class offer */
+.offer-pill { display: inline-block; padding: 6px 16px; border-radius: 99px; background: var(--yellow); color: var(--ink); font-size: 21px; font-weight: 700; line-height: 1.4; }
+.hero-offer { margin: 24px 0 0; }
+.hero-offer + .card-join { margin-top: 16px; }
+
+/* Reading text */
+.prose { max-width: 720px; margin-inline: auto; }
+.prose .text { max-width: none; font-size: 1.1em; }
+.prose strong { color: var(--ink); }
+
+/* Four foundations */
+.foundations { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.foundation { padding: clamp(22px, 2.6vw, 34px); border-radius: 16px; background: #f1ebf0; }
+.foundation .text { margin: 0; color: var(--ink); }
+/* Photos are off for now; these two rules are for when they come back */
+.foundation-photo { height: 280px; margin-bottom: 18px; padding: 20px; border-radius: 14px; background: #eeeaee; }
+.foundation-image { display: block; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.foundation-name { margin: 0 0 8px; font-size: 27px; font-weight: 700; line-height: 1.25; }
+
+.foundation-number { margin-right: 10px; color: var(--green); }
+
+/* Instructor */
+.as-written { text-transform: none; }
+.instructor { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(24px, 4vw, 52px); align-items: center; }
+.instructor-photo { display: block; width: 100%; height: auto; border-radius: 14px; }
+.instructor-title { margin: 0 0 16px; font-size: clamp(26px, 2.6vw, 33px); font-weight: 700; line-height: 1.25; text-wrap: balance; }
+
+/* Studio */
+.studio-photo { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin-bottom: 32px; border-radius: 14px; object-fit: cover; object-position: 50% 30%; }
+
+/* Class information: trial, fees and location */
+.info { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.info-card { padding: clamp(22px, 2.6vw, 34px); border-radius: 16px; background: #f1ebf0; scroll-margin-top: 20px; }
+.info-fees { background: #fff4d6; }
+.info-label { margin: 0 0 14px; color: #3c3f42; font-size: 20px; font-weight: 700; }
+.info-main { margin: 0 0 12px; font-size: clamp(27px, 2.7vw, 34px); font-weight: 800; line-height: 1.25; }
+.info-text { margin: 0 0 8px; font-size: 1em; font-weight: 500; }
+.info-place { margin-top: 24px; padding-top: 24px; border-top: 1px solid #d9ced8; scroll-margin-top: 20px; }
+.fees { margin: 0; }
+.fee { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 18px 0; border-top: 1px solid #e6d6a6; }
+.fee-name { font-size: 1em; font-weight: 600; }
+.fee-price { margin: 0; font-size: clamp(29px, 3vw, 40px); font-weight: 800; line-height: 1.2; white-space: nowrap; }
+
+.map { display: block; width: 100%; height: clamp(300px, 34vw, 400px); margin-top: 14px; border: 0; border-radius: 16px; background: #eeeaee; }
+.info-book { display: grid; gap: 12px; max-width: 480px; margin: 32px auto 0; }
+
+.line-button { width: 100%; background: var(--white); color: var(--ink); }
+.line-button:hover { background: #f1ebf0; }
+
+/* Questions */
+.faq { max-width: 760px; margin-inline: auto; }
+.question { border-bottom: 1px solid #d6d6d9; }
+.question-title { padding: 18px 0; font-size: 1.05em; font-weight: 600; cursor: pointer; }
+.question .text { max-width: none; }
+
+.closing { text-align: center; }
+/* The title sits on the empty ceiling and scales with the picture */
+.closing-poster { position: relative; container-type: inline-size; max-width: 620px; margin: 0 auto 28px; }
+.closing-image { display: block; width: 100%; height: auto; border-radius: 14px; }
+.closing-poster .closing-title { position: absolute; top: 3cqw; left: 4.6cqw; margin: 0; font-size: 7.6cqw; line-height: 1.1; text-align: left; }
+.closing-title .nowrap { display: block; }
+
+/* Tablet and phone: photo on top, without the empty ceiling */
+@media (max-width: 1000px) {
+  .hero-top { aspect-ratio: 1.22; }
+}
+
+@media (max-width: 680px) {
+  .page { font-size: 20px; }
+  .tagline { font-size: 17px; }
+  .hero-top { aspect-ratio: 1.1; }
+  .foundations, .instructor, .info { grid-template-columns: 1fr; }
+  .foundation-photo { height: 220px; }
+  .hero-title { font-size: clamp(28px, 10vw, 50px); }
+  .studio-photo { aspect-ratio: 4 / 3; margin-bottom: 24px; }
+  .instructor-title { font-size: clamp(20px, 6.9vw, 28px); }
+  .info-card { padding-inline: clamp(16px, 5vw, 22px); }
+  .fee { align-items: center; gap: 8px; }
+  .fee-price { font-size: clamp(25px, 7.6vw, 30px); }
+  .fee .offer-pill { padding: 5px 11px; border-radius: 18px; font-size: clamp(16px, 5vw, 19px); }
+  .button { padding-inline: 16px; }
+  .closing { padding: 18px 18px 28px; }
+  .closing .button { width: 100%; }
+}

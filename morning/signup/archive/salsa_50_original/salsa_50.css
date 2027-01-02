@@ -1,0 +1,49 @@
+/* Extra styling for salsa_50.html, on top of styles.css */
+:root { --accent:#d44300; --error:#e00000; }
+button:hover { background:#b83a00; }
+/* The poster already shows the title; this keeps it for screen readers and search. */
+.sr-only { position:absolute; width:1px; height:1px; margin:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.lead { margin:0; font-size:1.2rem; }
+form { margin-top:12px; border-top:0; }
+.step { margin:32px 0 0; }
+.step:first-child { margin-top:6px; } /* half the usual gap above step 1 */
+.step legend { display:flex; align-items:center; gap:12px; font-size:1.375rem; line-height:1.4; margin-bottom:10px; }
+.num { flex:none; display:grid; place-items:center; width:36px; height:36px; border-radius:50%; background:var(--accent); color:#fff; font-size:1.125rem; }
+
+.days { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.day { position:relative; display:flex; flex-direction:column; align-items:center; padding:16px 8px 14px; text-align:center; border:2px solid var(--line); border-radius:12px; cursor:pointer; }
+.day b { font-size:1.625rem; line-height:1.4; }
+.day .state { margin-top:6px; color:var(--accent); font-weight:700; }
+.day .state::before { content:"點選這天"; }
+.day.later { grid-column:1 / -1; flex-direction:row; justify-content:center; gap:10px; padding:12px; border-width:1px; }
+.day.later .state { display:none; }
+.day input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
+.day:has(:checked) { border-color:var(--accent); background:var(--accent); color:#fff; }
+.day:has(:checked) .state { color:#fff; }
+.day:has(:checked) .state::before { content:"✓ 已選"; }
+.day.later:has(:checked)::before { content:"✓"; font-weight:700; }
+/* The date itself is green until picked; "not this time" has slightly grayer text. */
+.day:not(:has(:checked)) b { color:#067a38; }
+.day.later:not(:has(:checked)) { color:#2b384f; } /* text color mixed 10% toward gray */
+.day:has(:focus-visible) { outline:3px solid #2563eb; outline-offset:2px; }
+
+.info { margin:28px 0 0; padding:18px 20px; background:#f1f5fb; border-radius:12px; }
+.info h2 { margin:0 0 6px; color:var(--ink); font-size:1.2rem; }
+.info p { margin:0; }
+.price { font-size:1.25rem; }
+.price strong { color:var(--accent); font-size:1.625rem; }
+.rates { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:0; }
+.regular { margin:14px 0 6px; padding-top:12px; border-top:1px solid #cfd7e4; font-size:1.125rem; }
+.rates dt { color:var(--muted); font-size:1rem; }
+.rates dd { margin:0; font-weight:700; }
+.deal { display:inline-block; color:#c2410c; font-size:1rem; }
+.map { display:inline-block; margin-top:8px; padding:6px 0; font-weight:700; }
+
+.step .field { margin:18px 0; }
+.step .field .hint { margin:6px 0 0; }
+.field input[aria-invalid=true] { border:2px solid var(--error); }
+.field .error, .step > .error { margin:14px 0 0; }
+.error:not(:empty) { display:flex; align-items:flex-start; gap:8px; line-height:1.5; }
+.error:not(:empty)::before { content:""; flex:none; width:24px; height:24px; margin-top:2px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23e00000'/%3E%3Cpath d='M12 6v7.5' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='17.6' r='1.6' fill='white'/%3E%3C/svg%3E") center/contain no-repeat; }
+.send { margin-top:32px; }
+.send .center { text-align:center; }

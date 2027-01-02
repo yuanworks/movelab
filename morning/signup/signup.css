@@ -1,0 +1,77 @@
+/* Signup form and result page, on top of ../../styles.css and ../style.css */
+:root { --error: #b42318; }
+.signup { max-width: 760px; margin-inline: auto; padding: 0 var(--gap) var(--gap); }
+.poster { display: block; width: 100%; max-width: 480px; height: auto; margin: 0 auto 32px; border-radius: 14px; }
+.signup .impact { margin-bottom: 16px; }
+.signup .form-title { color: var(--green); font-size: clamp(28px, 8.6vw, 46px); }
+.form-subtitle { color: var(--ink); display: block; margin-top: 8px; font-size: .6em; font-weight: 700; }
+.signup-lead { margin: 0 0 32px; font-size: 1.1em; text-align: center; }
+.signup .button { width: 100%; font-family: inherit; cursor: pointer; }
+.signup .button[hidden] { display: none; }
+.hint { margin: 0 0 12px; color: #3c3f42; font-size: .92em; }
+
+/* Steps */
+.form-step { margin: 40px 0 0; padding: 0; border: 0; }
+.step-title { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; padding: 0; font-size: 1.25em; font-weight: 700; line-height: 1.4; }
+.step-num { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: var(--white); font-size: 21px; }
+
+/* Class dates */
+.days { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.day { position: relative; display: flex; flex-direction: column; align-items: center; padding: 16px 8px 14px; border: 2px solid #85808a; border-radius: 14px; text-align: center; cursor: pointer; }
+.day-title { font-size: 1.4em; line-height: 1.4; }
+.day-state { margin-top: 6px; color: var(--green); font-weight: 700; }
+.day-state::before { content: "點選這天"; }
+.day-input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.day:has(:checked) { border-color: var(--green); background: var(--green); color: var(--white); }
+.day:has(:checked) .day-state { color: var(--white); }
+.day:has(:checked) .day-state::before { content: "✓ 已選"; }
+.later { grid-column: 1 / -1; flex-direction: row; justify-content: center; gap: 10px; padding: 14px; border-width: 1px; }
+.later .day-title { font-size: 1em; }
+.later .day-state { display: none; }
+.later:has(:checked)::before { content: "✓"; font-weight: 700; }
+.day:has(:focus-visible) { outline: 3px solid var(--link); outline-offset: 2px; }
+
+/* Price and location */
+.signup-info { margin: 36px 0 0; padding: clamp(18px, 4vw, 28px); border-radius: 16px; background: #f1ebf0; }
+.signup-price { background: #fff4d6; }
+.signup-info-title { margin: 0 0 10px; font-size: 1.15em; font-weight: 700; line-height: 1.4; }
+.signup-info .hint { margin: 0; }
+
+/* Contact details */
+.field { margin: 20px 0 0; }
+.field-name { display: block; margin-bottom: 6px; font-weight: 700; }
+.input { width: 100%; min-height: 60px; padding: 0 16px; border: 1px solid #85808a; border-radius: 12px; background: var(--white); color: var(--ink); font: inherit; }
+.input[aria-invalid=true] { border: 2px solid var(--error); }
+.field .hint { margin: 6px 0 0; }
+.trap { position: absolute; left: -9999px; }
+.error { margin: 12px 0 0; color: var(--error); font-weight: 700; line-height: 1.5; }
+.error:empty { display: none; }
+
+/* Buttons */
+.send { display: grid; gap: 12px; margin-top: 40px; }
+.send .error { margin: 0; }
+.send .button:disabled { opacity: .65; cursor: wait; }
+
+/* Quiet LINE line under the form */
+.ask { margin: 16px 20px 8px; color: #3c3f42; font-size: .92em; text-align: center; }
+.ask-link { display: inline-block; padding: 8px 0; color: var(--link); font-weight: 600; text-decoration: none; }
+
+/* Result page */
+.result { text-align: center; }
+.result-check { display: grid; place-items: center; width: 80px; height: 80px; margin: 0 auto 16px; border-radius: 50%; background: #e0f3e6; color: var(--green); }
+.result-check[hidden], .result-details[hidden] { display: none; }
+.result-check svg { width: 40px; height: 40px; }
+.result-details { margin-top: 0; }
+.result-details + .hint { margin-top: 12px; }
+.result-label { color: #3c3f42; font-size: .92em; }
+.result-value { margin: 0 0 12px; font-weight: 700; overflow-wrap: anywhere; }
+.result-value:last-child { margin-bottom: 0; }
+.calendar { display: grid; gap: 10px; }
+.next { margin-top: 36px; padding: 24px 20px; border: 2px solid var(--green); border-radius: 16px; text-align: center; }
+.next-text { margin: 0 0 16px; }
+
+@media (max-width: 680px) {
+  .signup { padding: 0 12px 12px; }
+  .signup .panel { padding-inline: 18px; }
+  .signup .panel:has(.poster) { padding-top: 18px; }
+}

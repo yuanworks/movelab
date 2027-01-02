@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bailalo Salsa 50+ 樂齡班報名</title>
+<meta name="description" content="每週三下午 2:00 – 3:00，初學者友善，隨時都可以加入。">
+<link rel="stylesheet" href="styles.css">
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '410781563511396'); // Replace with your actual Pixel ID
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=410781563511396&ev=PageView&noscript=1" /> <!-- Replace with your actual Pixel ID -->
+  </noscript>
+</head>
+<body>
+<main>
+  <img class="poster" src="poster.jpg" width="1000" height="1000" alt="Bailalo Salsa 50+ 單人樂齡班海報" onerror="this.hidden=true">
+
+  <div id="signup">
+    <h1>Salsa 50+ 單人樂齡班</h1>
+
+    <h2>歡迎來體驗！</h2>
+    <ul>
+      <li>每週三下午 2:00 – 3:00</li>
+      <li>初學者友善，隨時都可以加入</li>
+    </ul>
+
+    <h2>課程費用</h2>
+    <ul>
+      <li>首次體驗 <strong>$400/人</strong>，兩人同行 $600</li>
+      <li>單堂 $600</li>
+      <li>8 堂課 $3,600</li>
+      <li>12 堂課 $4,800（優惠價）</li>
+    </ul>
+
+    <h2>地點</h2>
+    <ul>
+      <li>Bailalo 舞蹈教室（<a href="https://maps.app.goo.gl/q39ifrNYY1W8YBcb8" target="_blank" rel="noopener">Google地圖連結</a>）</li>
+      <li>近捷運台電大樓2號出口</li>
+      <li>台北市大安區羅斯福路三段293號8樓</li>
+    </ul>
+
+    <form id="form">
+      <h2>30秒填資料報名</h2>
+      <div class="field">
+        <label for="name">姓名 <span class="req">*</span></label>
+        <input id="name" name="name" type="text" autocomplete="name" maxlength="50" required>
+      </div>
+      <div class="field">
+        <label for="phone">電話 <span class="req">*</span></label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30" required>
+      </div>
+      <div class="field">
+        <label for="email">電子信箱 <span class="req">*</span></label>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="120" required>
+      </div>
+      <div class="trap" aria-hidden="true">
+        <label>請留空 <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+      </div>
+
+      <fieldset>
+        <legend>需要為您保留名額嗎？ <span class="req">*</span></legend>
+        <p class="hint">注意：本課程開放25個名額，請盡早報名。日期可複選。</p>
+        <div id="dates"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>請問如何得知Bailalo？</legend>
+        <p class="hint">可複選</p>
+        <div class="options">
+          <label class="option"><input type="checkbox" name="source" value="Facebook">Facebook</label>
+          <label class="option"><input type="checkbox" name="source" value="Instagram">Instagram</label>
+          <label class="option"><input type="checkbox" name="source" value="路過教室看到招牌">路過教室看到招牌</label>
+          <label class="option"><input type="checkbox" name="source" value="朋友介紹">朋友介紹</label>
+          <label class="option"><input type="checkbox" name="source" value="其他">其他</label>
+        </div>
+      </fieldset>
+
+      <p class="error" id="error" role="alert"></p>
+      <button id="submit" type="submit">報名 →</button>
+    </form>
+  </div>
+</main>
+
+<script>
+// ===== SETTINGS =====
+// Paste the Web app URL from Google Apps Script here (it ends in /exec).
+const SCRIPT_URL = "PASTE_YOUR_APPS_SCRIPT_URL_HERE";
+// Wednesdays with no class, for example ["2027-02-10"].
+const SKIP_DATES = ["2027-02-10"]; // Chinese New Year
+// How many upcoming classes to offer.
+const DATES_SHOWN = 2;
+// ====================
+
+// Upcoming Wednesdays in Taipei time. Today's class drops off at 2:00 pm.
+function upcomingClasses(now) {
+  const taipei = new Date(now.getTime() + 8 * 3600e3); // read with getUTC*
+  const day = new Date(Date.UTC(taipei.getUTCFullYear(), taipei.getUTCMonth(), taipei.getUTCDate()));
+  if (taipei.getUTCDay() === 3 && taipei.getUTCHours() >= 14) day.setUTCDate(day.getUTCDate() + 1);
+  const out = [];
+  for (let i = 0; i < 366 && out.length < DATES_SHOWN; i++) {
+    const iso = day.toISOString().slice(0, 10);
+    if (day.getUTCDay() === 3 && !SKIP_DATES.includes(iso)) out.push(iso);
+    day.setUTCDate(day.getUTCDate() + 1);
+  }
+  return out;
+}
+
+function addChoice(value, text) {
+  const label = document.createElement("label");
+  label.className = "choice";
+  const input = document.createElement("input");
+  Object.assign(input, { type: "checkbox", name: "date", value });
+  label.append(input, text);
+  document.getElementById("dates").append(label);
+}
+
+for (const iso of upcomingClasses(new Date())) {
+  const [, m, d] = iso.split("-").map(Number);
+  addChoice(iso, `✅ 要，我${m}月${d}日會參加`);
+}
+addChoice("later", "❌ 先不要，請在下次新班開課前email通知我");
+
+// At least one choice is required, and "later" cannot be combined with a date.
+const dateInputs = [...document.querySelectorAll("#dates input")];
+function checkDates() {
+  dateInputs[0].setCustomValidity(dateInputs.some((i) => i.checked) ? "" : "請至少選擇一項");
+}
+document.getElementById("dates").addEventListener("change", ({ target }) => {
+  if (target.checked) {
+    for (const i of dateInputs) {
+      if ((i.value === "later") !== (target.value === "later")) i.checked = false;
+    }
+  }
+  checkDates();
+});
+checkDates();
+
+const form = document.getElementById("form");
+const button = document.getElementById("submit");
+const error = document.getElementById("error");
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  error.textContent = "";
+  if (!SCRIPT_URL.startsWith("https://")) {
+    error.textContent = "表單尚未完成設定。(SCRIPT_URL is not set)";
+    return;
+  }
+  const data = new FormData(form);
+  const payload = Object.fromEntries(data);
+  payload.source = data.getAll("source");
+  payload.date = data.getAll("date");
+  button.disabled = true;
+  button.textContent = "送出中…";
+  try {
+    // A plain-text body avoids a CORS preflight, which Apps Script cannot answer.
+    const response = await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify(payload) });
+    const result = await response.json();
+    if (!result.ok) throw new Error(result.error);
+    // Hand over through sessionStorage, not the URL, so personal details never reach the pixel.
+    try {
+      sessionStorage.setItem("signup", JSON.stringify({
+        name: payload.name, email: payload.email, date: payload.date, emailSent: result.emailSent, isNew: true,
+      }));
+    } catch (e) { /* storage blocked: the signup is saved anyway */ }
+    location.replace("success.html");
+  } catch (e) {
+    error.textContent = "送出時發生問題，請檢查資料後再試一次。";
+    button.disabled = false;
+    button.textContent = "報名 →";
+  }
+});
+</script>
+</body>
+</html>

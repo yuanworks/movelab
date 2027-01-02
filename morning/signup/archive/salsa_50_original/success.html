@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>報名結果｜Bailalo Salsa 50+ 樂齡班</title>
+<link rel="stylesheet" href="styles.css?v=1">
+<link rel="stylesheet" href="success.css?v=1">
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '410781563511396'); // Replace with your actual Pixel ID
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=410781563511396&ev=PageView&noscript=1" /> <!-- Replace with your actual Pixel ID -->
+  </noscript>
+</head>
+<body>
+<main>
+  <div class="center">
+    <div class="check" id="check" hidden><svg viewBox="0 0 24 24" fill="none" stroke="#2f6fe4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h1 id="title">找不到報名紀錄</h1>
+    <p id="text">若您剛完成報名，請查看您的 email 確認信。若尚未報名，請先填寫報名表。</p>
+  </div>
+
+  <dl class="details" id="details" hidden>
+    <dt>姓名</dt><dd id="name"></dd>
+    <dt>上課日期</dt><dd id="dates"></dd>
+    <dt>電子信箱</dt><dd id="email"></dd>
+  </dl>
+  <p class="mail" id="mail" hidden></p>
+  <div class="calendar" id="calendar"></div>
+
+  <section class="next">
+    <h2 id="nextTitle">有問題？直接問我們</h2>
+    <p>第一次來會緊張？不知道穿什麼？<br>加 LINE 直接問我們！</p>
+    <a class="button line" href="https://line.me/ti/p/ZA6Hxa63xF" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.5.1.8.4.7.9l-.2 1.5c-.1.6.4.8.9.5 3.700-2 10.300-5.900 10.300-10.800C22 6.600 17.500 3 12 3z"/></svg>
+      加入 LINE 好友
+    </a>
+  </section>
+
+  <section class="follow">
+    <p>想看上課花絮和最新消息？</p>
+    <a class="button facebook" href="https://www.facebook.com/bailalodancestudio" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 22v-8h3l.5-3.500H14V8.300c0-1 .5-1.900 2-1.900h1.600v-3S16.200 3 14.800 3C11.900 3 10 4.800 10 7.900v2.600H6.800V14H10v8z"/></svg>
+      追蹤 Facebook
+    </a>
+  </section>
+
+  <section class="address">
+    <h2>我們教室地址</h2>
+    <p><strong>BAILALO DANCE STUDIO</strong><br>台北市大安區羅斯福路三段293號8樓<br>近捷運台電大樓2號出口<br>
+    <a href="https://maps.app.goo.gl/q39ifrNYY1W8YBcb8" target="_blank" rel="noopener">在Google地圖上查看</a></p>
+  </section>
+
+  <img class="photo" src="community.jpg?v=1" width="598" height="398" alt="Bailalo 的同學們開心合照">
+  <blockquote>
+    <p>我來自德國，在台灣Bailalo舞蹈教室像是我第二個家。感謝有Bailalo舞蹈教室讓我住在台灣的這兩年有很多美好的回憶！</p>
+    <footer>～ Vicky</footer>
+  </blockquote>
+</main>
+
+<script>
+let signup = null;
+try { signup = JSON.parse(sessionStorage.getItem("signup")); } catch (e) { /* storage blocked */ }
+
+if (signup) {
+  const set = (id, text) => { document.getElementById(id).textContent = text; };
+  const later = signup.date.includes("later");
+  set("title", later ? "謝謝您！" : "謝謝報名！");
+  set("text", later ? "已收到您的資料，下次新班開課前，我們會以 email 通知您。" : "我們已收到您的報名，期待與您相見！");
+  set("name", signup.name);
+  set("email", signup.email);
+  set("dates", later ? "下次開課時通知" : signup.date.map((iso) => {
+    const [, m, d] = iso.split("-").map(Number);
+    return `${m}月${d}日（三）`;
+  }).join("、") + " 下午 2:00 – 3:00");
+  set("mail", signup.emailSent
+    ? "確認信已寄出，若沒收到請查看垃圾郵件匣。"
+    : "您的資料已儲存，但確認信未能寄出，請截圖保留此頁。");
+  set("nextTitle", "最後一步：加 LINE 好友");
+  document.getElementById("check").hidden = false;
+  document.getElementById("details").hidden = false;
+  document.getElementById("mail").hidden = false;
+
+  // One Google Calendar link per class. 14:00-15:00 in Taipei is 06:00-07:00 UTC.
+  for (const iso of later ? [] : signup.date) {
+    const [, m, d] = iso.split("-").map(Number);
+    const day = iso.replaceAll("-", "");
+    const link = document.createElement("a");
+    link.className = "button gcal";
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({
+      action: "TEMPLATE",
+      text: "Bailalo Salsa 50+ 樂齡班",
+      dates: `${day}T060000Z/${day}T070000Z`,
+      location: "台北市大安區羅斯福路三段293號8樓",
+      details: "Bailalo 舞蹈教室，近捷運台電大樓2號出口\nhttps://maps.app.goo.gl/q39ifrNYY1W8YBcb8",
+    });
+    link.textContent = `📅 ${m}月${d}日加入 Google 日曆`;
+    document.getElementById("calendar").append(link);
+  }
+
+  // Count each signup once, even if this page is refreshed.
+  if (signup.isNew) {
+    signup.isNew = false;
+    sessionStorage.setItem("signup", JSON.stringify(signup));
+    fbq('track', 'Lead', {
+      content_name: 'Salsa 50+ Enrollment',
+      content_category: 'Dance Class'
+    });
+  }
+}
+</script>
+</body>
+</html>

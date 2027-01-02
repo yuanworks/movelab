@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TKW2M9V3');</script>
+  <title>報名結果｜MoveLAB</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400..900&family=Red+Hat+Display:wght@400..700&display=swap">
+  <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+  <!-- Full folder paths keep these working with or without a slash at the end of the address -->
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../morning/style.css">
+  <link rel="stylesheet" href="../../morning/signup/signup.css">
+</head>
+<body class="page">
+
+  <header class="header">
+    <a class="logo" href="../../morning/index.html"><img class="logo-image" src="../../images/logo.png" width="640" height="155" alt="MoveLAB 課程介紹"></a>
+    <p class="tagline">為生活而動</p>
+  </header>
+
+  <main class="signup">
+    <section class="panel">
+      <div class="result">
+        <div class="result-check" id="check" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h1 class="impact" id="title">找不到報名紀錄</h1>
+        <p class="signup-lead" id="text">若您剛完成報名，請查看您的 email 確認信。若尚未報名，請先填寫報名表。</p>
+        <a class="button button-cta" id="back" href="../../morning/signup/index.html">填寫報名表</a>
+      </div>
+
+      <dl class="signup-info result-details" id="details" hidden>
+        <dt class="result-label">姓名</dt><dd class="result-value" id="name"></dd>
+        <dt class="result-label">上課日期</dt><dd class="result-value" id="dates"></dd>
+        <dt class="result-label">電子信箱</dt><dd class="result-value" id="email"></dd>
+      </dl>
+      <p class="hint" id="mail" hidden></p>
+      <div class="calendar" id="calendar"></div>
+
+      <div class="next">
+        <h2 class="signup-info-title" id="nextTitle">有問題嗎？</h2>
+        <p class="next-text">第一次來會緊張？不知道穿什麼？<br>加 LINE 直接問我！</p>
+        <a class="button button-cta" href="https://line.me/ti/p/gmbVBWfxR1" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c-5 0-9 3.1-9 7 0 3.5 3.2 6.4 7.5 6.9V21c3-1.6 10.5-5.2 10.5-10 0-3.9-4-7-9-7z"/></svg>加我的 LINE</a>
+      </div>
+
+      <section class="signup-info">
+        <h2 class="signup-info-title">上課地點</h2>
+        <p class="info-text"><strong>Bailalo 舞蹈教室</strong><br>台北市大安區羅斯福路三段 <span class="nowrap">293 號 8 樓</span><br>近捷運台電大樓站 <span class="nowrap">2 號出口</span></p>
+        <a class="link" href="https://maps.app.goo.gl/q39ifrNYY1W8YBcb8" target="_blank" rel="noopener">開啟 Google 地圖</a>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="link" href="../../morning/index.html">回到課程介紹</a>
+  </footer>
+
+<script>
+let signup = null;
+try { signup = JSON.parse(sessionStorage.getItem("signup")); } catch (e) { /* storage blocked */ }
+
+if (signup) {
+  const set = (id, text) => { document.getElementById(id).textContent = text; };
+  const later = signup.date.includes("later");
+  set("title", later ? "謝謝您！" : "謝謝報名！");
+  set("text", later ? "已收到您的資料，下次新班開課前，我們會以 email 通知您。" : "我們已收到您的報名，期待與您相見！");
+  set("name", signup.name);
+  set("email", signup.email);
+  set("dates", later ? "下次開課時通知" : signup.date.map((iso) => {
+    const [, m, d] = iso.split("-").map(Number);
+    return `${m}月${d}日（一）`;
+  }).join("、") + " 早晨 10:00–11:30");
+  set("mail", signup.emailSent
+    ? "確認信已寄出，若沒收到請查看垃圾郵件匣。"
+    : "您的資料已儲存，但確認信未能寄出，請截圖保留此頁。");
+  set("nextTitle", "最後一步：加 LINE 好友");
+  document.getElementById("back").hidden = true;
+  document.getElementById("check").hidden = false;
+  document.getElementById("details").hidden = false;
+  document.getElementById("mail").hidden = false;
+
+  // One Google Calendar link per class. 10:00-11:30 in Taipei is 02:00-03:30 UTC.
+  for (const iso of later ? [] : signup.date) {
+    const [, m, d] = iso.split("-").map(Number);
+    const day = iso.replaceAll("-", "");
+    const link = document.createElement("a");
+    link.className = "button line-button";
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({
+      action: "TEMPLATE",
+      text: "MoveLAB 運動課",
+      dates: `${day}T020000Z/${day}T033000Z`,
+      location: "台北市大安區羅斯福路三段293號8樓",
+      details: "Bailalo 舞蹈教室，近捷運台電大樓站 2 號出口\nhttps://maps.app.goo.gl/q39ifrNYY1W8YBcb8",
+    });
+    link.textContent = `📅 ${m}月${d}日加入 Google 日曆`;
+    document.getElementById("calendar").append(link);
+  }
+
+  // Count each signup once, even if this page is refreshed.
+  if (signup.isNew) {
+    signup.isNew = false;
+    sessionStorage.setItem("signup", JSON.stringify(signup));
+    // For Tag Manager. No personal details are included.
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: "class_signup", signup_type: later ? "notify_later" : "class" });
+  }
+}
+</script>
+</body>
+</html>
