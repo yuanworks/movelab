@@ -1,6 +1,6 @@
 /* Morning class pages only. Colours, cards, titles and buttons come from ../styles.css */
 
-/* Larger text than the main site, so it is easy to read for people 50+ */
+/* Larger text than the main site, so it is easy to read for people 40+ */
 .page { font-size: 21px; line-height: 1.6; }
 .text { color: #3c3f42; }
 .fact { align-items: flex-start; color: #3c3f42; }
