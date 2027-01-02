@@ -1,6 +1,7 @@
 /* Signup form and result page, on top of ../../styles.css and ../style.css */
 :root { --error: #b42318; }
 .signup { max-width: 760px; margin-inline: auto; padding: 0 var(--gap) var(--gap); }
+.signup:has(.poster) { padding-top: var(--gap); } /* the form has no header above it */
 .poster { display: block; width: 100%; max-width: 480px; height: auto; margin: 0 auto 32px; border-radius: 14px; }
 .signup .impact { margin-bottom: 16px; }
 .signup .form-title { color: var(--green); font-size: clamp(28px, 8.6vw, 46px); }
@@ -72,6 +73,7 @@
 
 @media (max-width: 680px) {
   .signup { padding: 0 12px 12px; }
+  .signup:has(.poster) { padding-top: 12px; }
   .signup .panel { padding-inline: 18px; }
   .signup .panel:has(.poster) { padding-top: 18px; }
 }
